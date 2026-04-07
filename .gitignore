@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Backend configuration
+backend/config/ai.php
+backend/config/database.php
+backend/config/email.php
+
+# Additional build folders
+android/build/
+SIA-flutter-app-master/android/build/
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies

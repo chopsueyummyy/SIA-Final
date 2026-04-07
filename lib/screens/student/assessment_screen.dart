@@ -264,23 +264,6 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Category badge
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: AppTheme.riasecColor(current['category']).withOpacity(0.15),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      AppTheme.riasecName(current['category']),
-                      style: TextStyle(
-                        color: AppTheme.riasecColor(current['category']),
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
                   Text(
                     current['question'],
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(

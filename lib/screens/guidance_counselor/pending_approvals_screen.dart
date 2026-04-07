@@ -109,6 +109,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
         secondaryType: RIASECType.fromCode(assessment['secondaryType']?.toString() ?? 'I'),
         recommendedCourses: List<String>.from(assessment['recommendedCourses'] ?? []),
         status: assessment['status']?.toString() ?? 'pending',
+        aiAnalysis: assessment['aiAnalysis']?.toString(),
       ),
       student: Student(
         id: student['id']?.toString() ?? '',
@@ -603,6 +604,31 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                             const SizedBox(height: 12),
                             ...approval.recommendations.take(3).map((rec) => _buildCourseCard(rec, approval.assessment)),
                             const SizedBox(height: 16),
+                            
+                            // AI Counselor Insights
+                            if (approval.assessment.aiAnalysis != null && approval.assessment.aiAnalysis!.isNotEmpty) ...[
+                              Text(
+                                '✨ AI Counselor Insights',
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.primaryPurple,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.primaryPurple.withOpacity(0.05),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: AppTheme.primaryPurple.withOpacity(0.1)),
+                                ),
+                                child: Text(
+                                  approval.assessment.aiAnalysis!,
+                                  style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black87),
+                                ),
+                              ),
+                              const SizedBox(height: 24),
+                            ],
                             
                             // Action Buttons
                             Row(

@@ -4,6 +4,8 @@ import '../../theme/app_theme.dart';
 import '../../services/session_manager.dart';
 import '../../widgets/student_sidebar.dart';
 
+import '../../widgets/support_chat_widget.dart';
+
 class StudentDashboard extends StatefulWidget {
   const StudentDashboard({super.key});
 
@@ -96,6 +98,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
           ],
         ),
       ),
+      floatingActionButton: const SupportChatWidget(),
     );
   }
 

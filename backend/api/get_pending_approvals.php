@@ -7,7 +7,7 @@ $pdo = getDb();
 $stmt = $pdo->query("
     SELECT ar.id as result_id, ar.assessment_id, ar.status,
            ar.score_r, ar.score_i, ar.score_a, ar.score_s, ar.score_e, ar.score_c,
-           ar.primary_type, ar.secondary_type, ar.tertiary_type,
+           ar.primary_type, ar.secondary_type, ar.tertiary_type, ar.ai_analysis,
            a.student_id, a.submitted_at,
            pi.first_name, pi.last_name, pi.grade_level, pi.strand, pi.gender, pi.age
     FROM assessment_results ar
@@ -60,6 +60,7 @@ while ($r = $stmt->fetch()) {
             'primaryType' => $r['primary_type'],
             'secondaryType' => $r['secondary_type'],
             'tertiaryType' => $r['tertiary_type'],
+            'aiAnalysis' => $r['ai_analysis'],
             'recommendedCourses' => array_column($recs, 'courseName'),
             'status' => 'pending',
         ],

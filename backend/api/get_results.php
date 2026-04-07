@@ -11,7 +11,7 @@ if ($assessmentId <= 0) {
 
 $pdo = getDb();
 $stmt = $pdo->prepare('
-    SELECT ar.id, ar.status, ar.score_r, ar.score_i, ar.score_a, ar.score_s, ar.score_e, ar.score_c, ar.primary_type, ar.secondary_type, ar.tertiary_type,
+    SELECT ar.id, ar.status, ar.score_r, ar.score_i, ar.score_a, ar.score_s, ar.score_e, ar.score_c, ar.primary_type, ar.secondary_type, ar.tertiary_type, ar.ai_analysis,
            cf.feedback_notes
     FROM assessment_results ar 
     LEFT JOIN counselor_feedback cf ON cf.assessment_id = ar.assessment_id
@@ -57,4 +57,5 @@ jsonSuccess([
     'recommendations' => $recs,
     'assessmentStatus' => $statusMap[$res['status']] ?? 'pending_review',
     'feedbackNotes' => $res['feedback_notes'],
+    'aiAnalysis' => $res['ai_analysis'],
 ]);

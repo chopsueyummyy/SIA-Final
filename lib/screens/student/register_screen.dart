@@ -186,7 +186,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 16),
                           TextButton(
                             onPressed: () => context.go('/login'),
-                            child: const Text('Already have an account? Login here'),
+                            child: RichText(
+                              text: TextSpan(
+                                text: 'Already have an account? ',
+                                style: TextStyle(color: AppTheme.textSecondary, fontSize: 16),
+                                children: [
+                                  TextSpan(
+                                    text: 'Login here',
+                                    style: TextStyle(color: AppTheme.primaryPurple, fontWeight: FontWeight.bold),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ],
                       ),

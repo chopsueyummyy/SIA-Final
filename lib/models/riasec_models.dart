@@ -56,6 +56,7 @@ class AssessmentResult {
   final RIASECType secondaryType;
   final List<String> recommendedCourses;
   final String? status; // 'pending', 'approved', 'rejected'
+  final String? aiAnalysis;
 
   AssessmentResult({
     required this.id,
@@ -66,6 +67,7 @@ class AssessmentResult {
     required this.secondaryType,
     required this.recommendedCourses,
     this.status,
+    this.aiAnalysis,
   });
 }
 

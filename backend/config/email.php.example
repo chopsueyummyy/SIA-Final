@@ -1,0 +1,24 @@
+<?php
+/**
+ * Email configuration for result notifications
+ * Gmail SMTP setup (recommended for local/dev)
+ *
+ * IMPORTANT:
+ * - For Gmail SMTP you MUST use a Google "App Password" (requires 2FA enabled).
+ * - Create one here: https://myaccount.google.com/apppasswords
+ */
+
+// From / Reply-To
+define('EMAIL_FROM', 'your-email@example.com');
+define('EMAIL_REPLY_TO', 'your-email@example.com');
+define('EMAIL_FROM_NAME', 'RIASEC Assessment');
+
+// Method: 'smtp' or 'mail'
+define('EMAIL_METHOD', 'smtp');
+
+// SMTP (Gmail)
+define('SMTP_HOST', 'smtp.gmail.com');
+define('SMTP_PORT', 587);
+define('SMTP_SECURE', 'tls'); // 'tls' (STARTTLS) on 587, or 'ssl' on 465
+define('SMTP_USER', 'your-email@example.com');
+define('SMTP_PASS', 'YOUR_APP_PASSWORD_HERE'); // 16-character Gmail App Password

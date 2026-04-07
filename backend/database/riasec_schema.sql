@@ -107,6 +107,7 @@ CREATE TABLE assessment_results (
     primary_type CHAR(1),
     secondary_type CHAR(1),
     tertiary_type CHAR(1),
+    ai_analysis TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (assessment_id) REFERENCES assessments(id) ON DELETE CASCADE
 );

@@ -1,0 +1,4 @@
+<?php
+// Store your Gemini API Key here
+// Get one from: https://aistudio.google.com/
+define('GEMINI_API_KEY', 'YOUR_API_KEY_HERE');

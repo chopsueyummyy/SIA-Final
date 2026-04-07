@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../services/api_service.dart';
 import '../../services/session_manager.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/support_chat_widget.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -238,7 +239,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                     const SizedBox(height: 12),
                                     TextButton(
                                       onPressed: () => context.go('/register'),
-                                      child: const Text('Don\'t have an account? Register here'),
+                                      child: RichText(
+                                        text: TextSpan(
+                                          text: 'Don\'t have an account? ',
+                                          style: TextStyle(color: AppTheme.textSecondary, fontSize: 16),
+                                          children: [
+                                            TextSpan(
+                                              text: 'Register here',
+                                              style: TextStyle(color: AppTheme.primaryPurple, fontWeight: FontWeight.bold),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ],
                                 ],
@@ -253,6 +265,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ],
       ),
+      floatingActionButton: const SupportChatWidget(),
     );
   }
 }

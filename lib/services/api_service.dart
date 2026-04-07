@@ -69,6 +69,16 @@ class ApiService {
     return jsonDecode(response.body);
   }
 
+  static Future<Map<String, dynamic>> sendChatMessage(
+      List<Map<String, String>> history) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/chat_bot.php'),
+      headers: _headers,
+      body: jsonEncode({'history': history}),
+    );
+    return jsonDecode(response.body);
+  }
+
   static Future<Map<String, dynamic>> startAssessment(
       String studentId, int piId) async {
     final response = await http.post(

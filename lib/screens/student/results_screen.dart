@@ -311,6 +311,33 @@ class _ResultsScreenState extends State<ResultsScreen> {
             }),
             const SizedBox(height: 24),
           ],
+          
+          // AI Counselor Insights
+          if (_resultsData!['aiAnalysis'] != null && _resultsData!['aiAnalysis'].isNotEmpty) ...[
+            Text(
+              '✨ AI Counselor Insights',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: AppTheme.primaryPurple),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              elevation: 2,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              color: AppTheme.primaryPurple.withOpacity(0.05),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _resultsData!['aiAnalysis'],
+                      style: const TextStyle(fontSize: 15, height: 1.5, color: Colors.black87),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
 
           // Email note
           Card(
